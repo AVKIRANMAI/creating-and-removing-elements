@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="container"></div>
+    <button id="addbtn">Add paragraph</button>
+    <button id="removebtn">Remove paragraph</button>
+    <script>
+        const container=document.getElementById('container');
+        const addbtn=document.getElementById('addbtn');
+        const removebtn=document.getElementById('removebtn');
+        addbtn.addEventListener('click',()=>{
+            const newpara=document.createElement('p');
+            newpara.textContent="This is a new paragraph" 
+            container.appendChild(newpara)
+        });
+        removebtn.addEventListener('click',()=>{
+            const lastpara=container.lastElementChild
+            if(lastpara){
+                container.removeChild(lastpara)
+            }
+        })
+    </script>
+</body>
+</html>
